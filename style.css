@@ -7,7 +7,17 @@
 }
 
 body {
-    background: #0d1b2e;
+    background-color: #0d1b2e;
+    background-image:
+        url("art/greenthing.png"),
+        url("art/broke-santa.png"),
+        url("art/bell.png"),
+        url("art/greenthing.png"),
+        url("art/broke-santa.png"),
+        url("art/bell.png");
+    background-repeat: no-repeat;
+    background-position: 5% 20%, 95% 42%, 14% 82%, 89% 19%, 10% 69%, 84% 85%;
+    background-size: 54px, 70px, 40px, 50px, 60px, 42px;
     color: white;
     text-align: center;
     font-family: cursive;
@@ -65,4 +75,123 @@ button {
 
 #tree.placing .gift {
     pointer-events: none;
+}
+
+dialog {
+    width: min(92vw, 460px);
+    max-width: 92vw;
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 2px solid #315c40;
+    border-radius: 16px;
+    padding: 24px;
+    background: #fffaf0;
+    color: #233b2c;
+    text-align: left;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 35%);
+}
+
+dialog::backdrop {
+    background: rgb(3 12 8 / 68%);
+}
+
+#form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#form h2,
+#form p {
+    margin: 0;
+}
+
+#form h2 {
+    color: #24543b;
+}
+
+#picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#picker label {
+    display: inline-flex;
+    cursor: pointer;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    width: 56px;
+    height: 56px;
+    padding: 4px;
+    object-fit: contain;
+    border: 3px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+#picker input:checked + img {
+    border-color: #34734a;
+    background: #e5f3e9;
+}
+
+#picker input:focus-visible + img {
+    outline: 2px solid #24543b;
+    outline-offset: 2px;
+}
+
+#form > label {
+    margin-top: 4px;
+    font-weight: bold;
+}
+
+#form input[type="text"],
+#form textarea {
+    width: 100%;
+    border: 1px solid #9aab9c;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+    color: #233b2c;
+    font: inherit;
+}
+
+#form textarea {
+    resize: vertical;
+}
+
+.note {
+    color: #526b59;
+    font-size: 0.85em;
+}
+
+dialog button {
+    border-color: #24543b;
+    background: #24543b;
+    color: #fffaf0;
+}
+
+dialog button:not(.outline):hover {
+    border-color: #173d2b;
+    background: #173d2b;
+}
+
+#readBox {
+    text-align: center;
+}
+
+#readGift {
+    display: block;
+    height: auto;
+    margin: 0 auto 12px;
+}
+
+#readMessage {
+    overflow-wrap: anywhere;
 }

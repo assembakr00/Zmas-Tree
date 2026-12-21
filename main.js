@@ -3,8 +3,6 @@ const firebaseConfig = {
     authDomain: "zmas-tree.firebaseapp.com",
     databaseURL: "https://zmas-tree-default-rtdb.europe-west1.firebasedatabase.app",
     projectId: "zmas-tree",
-    storageBucket: "zmas-tree.firebasestorage.app",
-    messagingSenderId: "139324393531",
     appId: "1:139324393531:web:51f172ff89bc2661ff341e"
 };
 
@@ -56,9 +54,6 @@ function showGift(gift) {
 
 notebook.on("child_added", function (snapshot) {
     showGift(snapshot.val());
-}, function (error) {
-    console.error("Could not load gifts from Firebase:", error);
-    window.alert("Could not load gifts. Please try again later.");
 });
 
 hangButton.addEventListener("click", function () {
@@ -92,26 +87,18 @@ tree.addEventListener("click", function (event) {
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const selectedGift = form.querySelector("input[name='gift']:checked");
-
-    if (!selectedGift) {
-        window.alert("Please choose a gift.");
-        return;
-    }
+    const picture = form.querySelector("input[name='gift']:checked").value;
 
     notebook.push({
         name: nameInput.value.trim(),
         message: messageInput.value.trim(),
-        picture: selectedGift.value,
+        picture: picture,
         x: tapX,
         y: tapY
-    }).then(function () {
-        messageInput.value = "";
-        writeBox.close();
-    }, function (error) {
-        console.error("Could not save your gift to Firebase:", error);
-        window.alert("Could not send your gift. Please try again.");
     });
+
+    messageInput.value = "";
+    writeBox.close();
 });
 
 formCancel.addEventListener("click", function () {
