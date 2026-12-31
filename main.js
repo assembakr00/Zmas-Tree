@@ -1,4 +1,10 @@
-
+const firebaseConfig = {
+    apiKey: "AIzaSyBM-lDeEBsK94VnDq4czgHp7JtSYYDutRw",
+    authDomain: "zmas-tree.firebaseapp.com",
+    databaseURL: "https://zmas-tree-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "zmas-tree",
+    appId: "1:139324393531:web:51f172ff89bc2661ff341e"
+};
 
 firebase.initializeApp(firebaseConfig);
 const notebook = firebase.database().ref("gifts");
